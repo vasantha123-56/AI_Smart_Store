@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Smart Store</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            background: #f8fafc;
+            color: #1f2937;
+            padding: 20px;
+        }
+
+        header {
+            background-color: #2563eb;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            font-size: 2rem;
+        }
+
+        #searchBar {
+            width: 100%;
+            max-width: 600px;
+            margin: 0 auto 30px;
+            display: block;
+            padding: 12px 20px;
+            border: 2px solid #2563eb;
+            border-radius: 10px;
+            font-size: 1rem;
+        }
+
+        .categories {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            justify-content: center;
+        }
+
+        .category {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.05);
+            flex: 1 1 calc(25% - 40px);
+            max-width: 360px;
+            text-align: center;
+            transition: 0.3s ease;
+            position: relative;
+        }
+
+        .category:hover {
+            transform: scale(1.05);
+        }
+
+        .slider-img {
+            width: 100%;
+            height: 200px;
+            border-radius: 10px;
+            object-fit: cover;
+            margin-bottom: 15px;
+            transition: opacity 0.5s ease-in-out;
+        }
+
+        .category h3 {
+            color: #1e3a8a;
+            margin-bottom: 15px;
+        }
+
+        .subcategory {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .subcategory button {
+            background-color: #e0f2fe;
+            border: none;
+            padding: 10px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.2s ease;
+        }
+
+        .subcategory button:hover {
+            background-color: #bae6fd;
+        }
+
+        .back-btn {
+            margin-top: 30px;
+            display: block;
+            text-align: center;
+        }
+
+        .back-btn a {
+            text-decoration: none;
+            color: #2563eb;
+            font-weight: bold;
+        }
+
+        @media (max-width: 1200px) {
+            .category {
+                flex: 1 1 calc(33.33% - 40px);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .category {
+                flex: 1 1 calc(50% - 40px);
+            }
+        }
+
+        @media (max-width: 600px) {
+            .category {
+                flex: 1 1 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>🛒 Smart Store</h1>
+    </header>
+
+    <input type="text" id="searchBar" placeholder="Search categories..." />
+
+    <section class="categories" id="categoryContainer">
+        <!-- existing category HTML remains unchanged -->
+    </section>
+
+    
+	
+	<section class="categories">
+        <div class="category">
+            <img class="slider-img" id="furnitureImg" src="" alt="Furniture" />
+            <h3>Furniture</h3>
+            <div class="subcategory">
+                <button>Living Room</button>
+                <button>Bedroom</button>
+                <button>Dining</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <img class="slider-img" id="electronicsImg" src="" alt="Electronics" />
+            <h3>Electronics</h3>
+            <div class="subcategory">
+                <button>Mobiles</button>
+                <button>Laptops</button>
+                <button>Accessories</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <img class="slider-img" id="fashionImg" src="" alt="Fashion" />
+            <h3>Fashion</h3>
+            <div class="subcategory">
+                <button>Men</button>
+                <button>Women</button>
+                <button>Kids</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <img class="slider-img" id="footwearImg" src="" alt="Footwear" />
+            <h3>Footwear</h3>
+            <div class="subcategory">
+                <button>Casual</button>
+                <button>Formal</button>
+                <button>Sports</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <img class="slider-img" id="beautyImg" src="" alt="Beauty" />
+            <h3>Beauty & Personal Care</h3>
+            <div class="subcategory">
+                <button>Skincare</button>
+                <button>Makeup</button>
+                <button>Haircare</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <img class="slider-img" id="homeImg" src="" alt="Home & Kitchen" />
+            <h3>Home & Kitchen</h3>
+            <div class="subcategory">
+                <button>Furniture</button>
+                <button>Cookware</button>
+                <button>Decor</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <img class="slider-img" id="groceryImg" src="" alt="Groceries" />
+            <h3>Groceries</h3>
+            <div class="subcategory">
+                <button>Vegetables</button>
+                <button>Snacks</button>
+                <button>Beverages</button>
+            </div>
+        </div>
+
+        <div class="category">
+			<img class="slider-img" id="booksImg" src="" alt="Books & Stationery" />
+            <h3>Books & Stationery</h3>
+            <div class="subcategory">
+                <button>Books</button>
+                <button>Notebooks</button>
+                <button>Office Supplies</button>
+            </div>
+        </div>
+
+        <div class="category">
+			<img class="slider-img" id="sportsImg" src="" alt="Sports & Fitness" />
+            <h3>Sports & Fitness</h3>
+            <div class="subcategory">
+                <button>Gym</button>
+                <button>Cricket</button>
+                <button>Yoga</button>
+            </div>
+        </div>
+
+        <div class="category">
+			<img class="slider-img" id="toysImg" src="" alt="Toys & Games" />
+            <h3>Toys & Games</h3>
+            <div class="subcategory">
+                <button>Action Figures</button>
+                <button>Educational</button>
+                <button>Board Games</button>
+            </div>
+        </div>
+
+        <div class="category">
+			<img class="slider-img" id="automotiveImg" src="" alt="Automotive" />
+            <h3>Automotive</h3>
+            <div class="subcategory">
+                <button>Car Accessories</button>
+                <button>Bike Accessories</button>
+                <button>Car Care</button>
+            </div>
+        </div>
+
+        <div class="category">
+			<img class="slider-img" id="petImg" src="" alt="Pet Supplies" />
+            <h3>Pet Supplies</h3>
+            <div class="subcategory">
+                <button>Dog Food</button>
+                <button>Cat Accessories</button>
+                <button>Aquarium</button>
+            </div>
+        </div>
+
+        <div class="category">
+			<img class="slider-img" id="jewelryImg" src="" alt="Jewelry & Accessories" />
+            <h3>Jewelry & Accessories</h3>
+            <div class="subcategory">
+                <button>Necklace</button>
+                <button>Bracelets</button>
+                <button>Watches</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <img class="slider-img" id="gamingImg" src="" alt="Gaming" />
+            <h3>Gaming</h3>
+            <div class="subcategory">
+                <button>Consoles</button>
+                <button>PC Games</button>
+                <button>Gaming Accessories</button>
+            </div>
+        </div>
+
+        <div class="category">
+			<img class="slider-img" id="travelImg" src="" alt="Travel & Luggage" />
+            <h3>Travel & Luggage</h3>
+            <div class="subcategory">
+                <button>Backpacks</button>
+                <button>Trolleys</button>
+                <button>Travel Kits</button>
+            </div>
+        </div>
+
+        <div class="category">
+            <img class="slider-img" id="healthImg" src="" alt="Health & Wellness" />
+            <h3>Health & Wellness</h3>
+            <div class="subcategory">
+                <button>Supplements</button>
+                <button>Fitness</button>
+                <button>Medical</button>
+            </div>
+        </div>
+    </section>
+	<div class="back-btn">
+        <a href="home.html">← Back to Home</a>
+    </div>
+
+
+    <script>
+        function startSlider(imageElementId, imageUrls) {
+            let currentIndex = 0;
+            const imgElement = document.getElementById(imageElementId);
+            imgElement.src = imageUrls[currentIndex];
+
+            setInterval(() => {
+                currentIndex = (currentIndex + 1) % imageUrls.length;
+                imgElement.style.opacity = 0;
+                setTimeout(() => {
+                    imgElement.src = imageUrls[currentIndex];
+                    imgElement.style.opacity = 1;
+                }, 430);
+            }, 3000);
+        }
+
+        document.getElementById("searchBar").addEventListener("input", function () {
+            const search = this.value.toLowerCase();
+            const cards = document.querySelectorAll(".category");
+            cards.forEach(card => {
+                const title = card.querySelector("h3").textContent.toLowerCase();
+                if (title.includes(search)) {
+                    card.style.display = "block";
+                } else {
+                    card.style.display = "none";
+                }
+            });
+        });
+
+        // sliders
+        startSlider("furnitureImg", [
+            "http://www.aertsen.in/wp-content/uploads/2022/11/Weaved-Luxury-in-Living-Room-Design.jpg",
+            "https://foyr.com/learn/wp-content/uploads/2022/09/best-master-bedroom-design-ideas-1024x576.jpg",
+            "https://i.pinimg.com/originals/0a/b7/89/0ab78938591cf5cf93979368f61eb4ce.jpg"
+        ]);
+
+        startSlider("electronicsImg", [
+            "https://fscl01.fonpit.de/userfiles/7687254/image/NextPit_Best_Camera_Phones_2023.jpg",
+            "https://digitogy.com/wp-content/uploads/2018/11/laptops.jpg",
+            "https://cdn.mos.cms.futurecdn.net/91b9e1fed3cc797650b42eefd0df94e5-1920-80.jpg"
+        ]);
+
+        startSlider("groceryImg", [
+            "https://www.lalpathlabs.com/blog/wp-content/uploads/2019/01/Fruits-and-Vegetables.jpg",
+            "https://www.2foodtrippers.com/wp-content/uploads/2023/02/American-Snacks.jpg",
+            "https://www.mensjournal.com/.image/t_share/MTk2MTM2MDcxOTQ5Mzk1NDYx/mj-618_348_the-most-caffeinated-energy-drinks.jpg"
+        ]);
+
+        startSlider("beautyImg", [
+            "https://keikolynn.com/wp-content/uploads/2018/03/skin-care-all.jpg",
+            "https://cdn.britannica.com/35/222035-050-C68AD682/makeup-cosmetics.jpg",
+            "https://www.byrdie.com/thmb/KUMs21Junq7plj9rBiAwQLASVmY=/1500x0/filters:no_upscale():max_bytes(150000):strip_icc()/best-haircare-brands-6714aaf8e42f42568745de559596c3c3.jpg"
+        ]);
+
+        startSlider("fashionImg", [
+            "https://media.gq-magazine.co.uk/photos/6513fc12401a20d55139ab8b/16:9/w_2560%2Cc_limit/best-clothing-brands-for-men.jpg",
+            "http://www.stepbystep.com/wp-content/uploads/2012/07/best-clothing-brands-for-women.png",
+            "http://thejewishlady.com/wp-content/uploads/2016/10/clothes.jpg"
+        ]);
+
+        startSlider("healthImg", [
+            "https://api.time.com/wp-content/uploads/2022/04/vitamins-nutrition-supplements.jpg",
+            "https://img.freepik.com/premium-photo/medical-equipment-images_1169838-1144.jpg",
+            "https://www.happiesthealth.com/wp-content/uploads/2022/09/MicrosoftTeams-image.jpg"
+        ]);
+
+        startSlider("footwearImg", [
+            "https://cdn.shopclues.com/images/thumbnails/53037/320/320/IMG48731484499525.jpg",
+            "https://orionfootwearltd.com/images/media/2024/01/eL1xI17803.jpg",
+            "https://www.jiomart.com/images/product/500x630/rvx3fjtyrj/foot-stair-navy-casual-shoes-for-men-product-images-rvx3fjtyrj-0-202209230406.jpg"
+        ]);
+
+        startSlider("homeImg", [
+            "https://tse2.mm.bing.net/th/id/OIP.qjuraqWPLyzKtSyKzFYxPgHaFj?w=1200&h=900&rs=1&pid=ImgDetMain&o=7&rm=3",
+            "https://th.bing.com/th/id/OIP.T4Fi_y5Kto7Law6BaOUMrwHaHI?o=7rm=3&rs=1&pid=ImgDetMain&o=7&rm=3",
+            "https://tse4.mm.bing.net/th/id/OIP.6IDTDVYInw1c0qXj6Gb2pwHaE8?rs=1&pid=ImgDetMain&o=7&rm=3"
+        ]);
+		
+		startSlider("booksImg", [
+            "https://tse1.mm.bing.net/th/id/OIP.bW0pOV1mMVkTRUgCrUknCQHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+            "https://tse2.mm.bing.net/th/id/OIP.FxD16_dkIwnbi673wc325gHaHa?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+            "https://thumbs.dreamstime.com/z/school-office-supplies-11166444.jpg"
+        ]);
+		startSlider("sportsImg", [
+            "https://th.bing.com/th/id/OIP.BoLRrjl1yheZyN6skct1MwHaEt?w=350&h=184&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+            "https://th.bing.com/th/id/OIP.GSQGWjuH6pzBkB3R9RgtAAHaFK?w=275&h=192&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+            "https://th.bing.com/th/id/OIP.dAicDgof_KXTxQsXsMuwkQHaE8?w=280&h=187&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+        ]);
+		startSlider("toysImg", [
+            "https://th.bing.com/th/id/OIP.BH0yj2G1U0OuiWaCJah8FwHaE4?w=263&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+            "https://th.bing.com/th/id/OIP.ZaUGuKAdv20hmf6uTYyiDgHaDr?w=338&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+            "https://th.bing.com/th/id/OIP.1alj8sEhL6FpE-mSfHTv_gHaFw?w=227&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+        ]);
+		startSlider("automotiveImg", [
+            "https://th.bing.com/th/id/OIP.ot1BSTGOw-iVWmPe_JN1xgHaEo?w=275&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+            "https://th.bing.com/th/id/OIP.LsDtF2Iq3KaKFzZxMztnHAHaIu?w=202&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3",
+            "https://th.bing.com/th/id/OIP.jiBA4QS7X8tL0lp939c-gAHaE8?w=268&h=180&c=7&r=0&o=7&dpr=1.3&pid=1.7&rm=3"
+        ]);
+		
+		startSlider("petImg", [
+            "https://cdn.britannica.com/29/121829-050-911F77EC/freshwater-aquarium.jpg",
+			"https://images.ctfassets.net/82d3r48zq721/r0ScftLsdRn5wEbSM7nUY/f28472f52a22defbd3791988935830a6/Puppy-chewing-dog-toy_resized.jpg?w=800&q=50",
+            "https://weareallaboutcats.com/wp-content/uploads/2023/03/AdobeStock_140702978-min.jpg",
+            
+        ]);
+		startSlider("jewelryImg", [
+            "https://blog.snapdeal.com/wp-content/uploads/2023/06/jewel.jpg",
+			"https://astrotalk.com/astrology-blog/wp-content/uploads/2023/08/Premium-Photo-_-Festive-composition-set-accessories-jewelry-gifts.jpeg",
+			"https://www.shutterstock.com/image-photo/jewelry-box-stylish-golden-bijouterie-260nw-2093098621.jpg",
+            
+            
+        ]);
+		startSlider("gamingImg", [
+		    "https://www.rollingstone.com/wp-content/uploads/2021/05/8Bitdo-Sn30-Pro-USB-Gamepad-1.jpg?w=970&h=600&crop=1",
+			"https://cdn.mos.cms.futurecdn.net/wdysHUZGPiFkZSgEsysPah.jpg",
+            "https://i.extremetech.com/imagery/content-types/02kXhViCVHZUrcu8USJ6Ggv/hero-image.fill.size_1200x675.jpg"
+		]);
+		startSlider("travelImg", [
+		    "https://luxebook.in/wp-content/uploads/2023/12/american-green-travel-nGz8rTToXto-unsplash.jpg",
+			"https://www.hindustantimes.com/ht-img/img/2024/11/15/550x309/women_with_bags_1731644723118_1731644734057.jpg",
+			"https://sc04.alicdn.com/kf/H830780756a2a47079fbaa4eb53b3041dw.jpg"
+         ]);
+		
+   
+
+    </script>
+</body>
+
+</html>
